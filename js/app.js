@@ -182,14 +182,12 @@ function removeItem(id) {
 
 }
 
-
 // Open / Close Cart
 function toggleCart() {
     document.getElementById("cartPanel")
         .classList.toggle("active");
 
 }
-
 
 // Mobile Navigation
 function toggleMenu() {
@@ -198,8 +196,7 @@ function toggleMenu() {
 
 }
 
-
-// Checkout
+// Checkout 
 function checkout() {
     if (cart.length === 0) {
         alert("Your cart is empty!");
