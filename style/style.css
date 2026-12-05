@@ -1,4 +1,6 @@
 
+/* General */
+
 * {
     margin: 0;
     padding: 0;
@@ -11,6 +13,7 @@ body {
     background: #111;
     color: white;
 }
+
 
 /* Navbar */
 
@@ -45,7 +48,7 @@ footer span {
 .nav-links {
     display: flex;
     list-style: none;
-    gap: 35px;
+    gap: 25px;
 }
 
 .nav-links a {
@@ -77,7 +80,8 @@ footer span {
     cursor: pointer;
 }
 
-/* Hero */
+
+/* Hero Section */
 
 .hero {
     max-width: 1200px;
@@ -148,6 +152,7 @@ footer span {
     aspect-ratio: 1;
 }
 
+
 /* Features */
 
 .features {
@@ -178,7 +183,8 @@ footer span {
     font-size: 13px;
 }
 
-/* Menu */
+
+/* Menu Section */
 
 .menu-section {
     padding: 80px 20px;
@@ -259,7 +265,8 @@ footer span {
     background: #ff8c00;
 }
 
-/* About */
+
+/* About Section */
 
 .about {
     background: #1c1c1c;
@@ -290,7 +297,8 @@ footer span {
     margin-bottom: 25px;
 }
 
-/* Cart */
+
+/* Cart Panel */
 
 .cart-panel {
     position: fixed;
@@ -342,11 +350,16 @@ footer span {
     padding: 15px 0;
 }
 
+.cart-item p {
+    color: #aaa;
+    font-size: 13px;
+}
+
 .cart-item button {
     background: #e63946;
     color: white;
     border: none;
-    padding: 6px 10px;
+    padding: 7px 10px;
     border-radius: 5px;
     cursor: pointer;
 }
@@ -370,6 +383,49 @@ footer span {
     cursor: pointer;
 }
 
+
+/* My Orders Section */
+
+.orders-section {
+    padding: 80px 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.order-card {
+    background: #202020;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border-left: 5px solid #ffbd00;
+}
+
+.order-card h3 {
+    color: #ffbd00;
+    margin-bottom: 12px;
+}
+
+.order-card p {
+    color: #ccc;
+    margin: 7px 0;
+}
+
+.order-total {
+    color: #ffbd00 !important;
+    font-weight: 700;
+}
+
+.order-status {
+    display: inline-block;
+    background: #164d2b;
+    color: #7dff9e !important;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-top: 10px !important;
+}
+
+
 /* Contact */
 
 .contact {
@@ -388,6 +444,7 @@ footer span {
     margin: 10px 0;
 }
 
+
 /* Footer */
 
 footer {
@@ -404,6 +461,7 @@ footer p {
     color: #888;
     font-size: 13px;
 }
+
 
 /* Responsive */
 
@@ -470,5 +528,9 @@ footer p {
 
     .section-heading h2 {
         font-size: 27px;
+    }
+
+    .cart-panel {
+        width: 100%;
     }
 }

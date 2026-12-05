@@ -1,7 +1,13 @@
 
+// =====================================
+// BURGERX - BURGER SHOP
+// =====================================
+
+
 // Burger Products
 
 const burgers = [
+
     {
         id: 1,
         name: "Classic Burger",
@@ -9,6 +15,7 @@ const burgers = [
         price: 1200,
         image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600"
     },
+
     {
         id: 2,
         name: "Cheese Burger",
@@ -16,6 +23,7 @@ const burgers = [
         price: 1500,
         image: "https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=600"
     },
+
     {
         id: 3,
         name: "Chicken Burger",
@@ -23,6 +31,7 @@ const burgers = [
         price: 1300,
         image: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=600"
     },
+
     {
         id: 4,
         name: "Double Burger",
@@ -30,6 +39,7 @@ const burgers = [
         price: 2000,
         image: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=600"
     },
+
     {
         id: 5,
         name: "Spicy Burger",
@@ -37,6 +47,7 @@ const burgers = [
         price: 1600,
         image: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=600"
     },
+
     {
         id: 6,
         name: "Special Burger",
@@ -44,15 +55,51 @@ const burgers = [
         price: 2500,
         image: "https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=600"
     }
+
 ];
 
 
-// Cart Array
+// =====================================
+// LOCAL STORAGE
+// =====================================
 
-let cart = [];
+// Get saved cart
+
+let cart = JSON.parse(localStorage.getItem("burgerCart")) || [];
 
 
-// Display Burgers
+// Get saved orders
+
+let orders = JSON.parse(localStorage.getItem("burgerOrders")) || [];
+
+
+// Save cart
+
+function saveCart() {
+
+    localStorage.setItem(
+        "burgerCart",
+        JSON.stringify(cart)
+    );
+
+}
+
+
+// Save orders
+
+function saveOrders() {
+
+    localStorage.setItem(
+        "burgerOrders",
+        JSON.stringify(orders)
+    );
+
+}
+
+
+// =====================================
+// DISPLAY BURGERS
+// =====================================
 
 function displayBurgers() {
 
@@ -64,6 +111,7 @@ function displayBurgers() {
     burgers.forEach(burger => {
 
         burgerContainer.innerHTML += `
+
             <div class="burger-card">
 
                 <img src="${burger.image}" alt="${burger.name}">
@@ -76,12 +124,16 @@ function displayBurgers() {
                     Rs. ${burger.price.toLocaleString()}
                 </div>
 
-                <button class="add-btn"
+                <button
+                    class="add-btn"
                     onclick="addToCart(${burger.id})">
+
                     ADD TO CART +
+
                 </button>
 
             </div>
+
         `;
 
     });
@@ -89,7 +141,9 @@ function displayBurgers() {
 }
 
 
-// Add To Cart
+// =====================================
+// ADD TO CART
+// =====================================
 
 function addToCart(id) {
 
@@ -104,11 +158,16 @@ function addToCart(id) {
     } else {
 
         cart.push({
+
             ...burger,
+
             quantity: 1
+
         });
 
     }
+
+    saveCart();
 
     updateCart();
 
@@ -117,25 +176,34 @@ function addToCart(id) {
 }
 
 
-// Update Cart
+// =====================================
+// UPDATE CART
+// =====================================
 
 function updateCart() {
 
-    const cartItems = document.getElementById("cartItems");
+    const cartItems =
+        document.getElementById("cartItems");
 
-    const cartCount = document.getElementById("cartCount");
+    const cartCount =
+        document.getElementById("cartCount");
 
-    const cartTotal = document.getElementById("cartTotal");
+    const cartTotal =
+        document.getElementById("cartTotal");
 
     let total = 0;
+
     let count = 0;
 
     cartItems.innerHTML = "";
 
     if (cart.length === 0) {
 
-        cartItems.innerHTML =
-            '<p class="empty-cart">Your cart is empty!</p>';
+        cartItems.innerHTML = `
+            <p class="empty-cart">
+                Your cart is empty!
+            </p>
+        `;
 
     }
 
@@ -150,13 +218,23 @@ function updateCart() {
             <div class="cart-item">
 
                 <div>
+
                     <h4>${item.name}</h4>
-                    <p>Rs. ${item.price.toLocaleString()}</p>
-                    <p>Quantity: ${item.quantity}</p>
+
+                    <p>
+                        Rs. ${item.price.toLocaleString()}
+                    </p>
+
+                    <p>
+                        Quantity: ${item.quantity}
+                    </p>
+
                 </div>
 
                 <button onclick="removeItem(${item.id})">
+
                     Remove
+
                 </button>
 
             </div>
@@ -172,59 +250,258 @@ function updateCart() {
 }
 
 
-// Remove Item
+// =====================================
+// REMOVE CART ITEM
+// =====================================
 
 function removeItem(id) {
 
     cart = cart.filter(item => item.id !== id);
 
+    saveCart();
+
     updateCart();
 
 }
 
-// Open / Close Cart
+
+// =====================================
+// TOGGLE CART
+// =====================================
+
 function toggleCart() {
+
     document.getElementById("cartPanel")
         .classList.toggle("active");
 
 }
 
-// Mobile Navigation
+
+// =====================================
+// MOBILE NAVIGATION
+// =====================================
+
 function toggleMenu() {
+
     document.getElementById("navLinks")
         .classList.toggle("active");
 
 }
 
-// Checkout 
+
+// =====================================
+// CHECKOUT / PLACE ORDER
+// =====================================
+
 function checkout() {
+
     if (cart.length === 0) {
+
         alert("Your cart is empty!");
+
         return;
 
     }
 
-    let total = cart.reduce((sum, item) => {
-        return sum + item.price * item.quantity;
+
+    // Calculate total
+
+    const total = cart.reduce((sum, item) => {
+
+        return sum + (item.price * item.quantity);
+
     }, 0);
 
+
+    // Confirm Order
+
     const confirmOrder = confirm(
-        "Confirm your order?\nTotal: Rs. " +
-        total.toLocaleString()
+
+        "Confirm your order?\n\n" +
+
+        "Total: Rs. " + total.toLocaleString()
+
     );
 
-    if (confirmOrder) {
-        alert("Thank you for choosing BURGERX! 🍔\nYour demo order has been placed.");
-        cart = [];
-        updateCart();
-        toggleCart();
+
+    if (!confirmOrder) {
+
+        return;
 
     }
+
+
+    // Create new order
+
+    const order = {
+
+        id: Date.now(),
+
+        items: cart.map(item => ({ ...item })),
+
+        total: total,
+
+        date: new Date().toLocaleString(),
+
+        status: "Order Placed"
+
+    };
+
+
+    // Save order
+
+    orders.unshift(order);
+
+    saveOrders();
+
+
+    // Clear cart
+
+    cart = [];
+
+    saveCart();
+
+    updateCart();
+
+
+    // Close cart panel
+
+    document.getElementById("cartPanel")
+        .classList.remove("active");
+
+
+    // Display updated orders
+
+    displayOrders();
+
+
+    // Scroll to My Orders
+
+    document.getElementById("orders")
+        .scrollIntoView({
+
+            behavior: "smooth"
+
+        });
+
+
+    alert("Your order has been placed successfully! 🍔");
 
 }
 
 
-// Initialize Website
+// =====================================
+// DISPLAY MY ORDERS
+// =====================================
 
-displayBurgers();
-updateCart();
+function displayOrders() {
+
+    const orderList =
+        document.getElementById("orderList");
+
+    orderList.innerHTML = "";
+
+
+    // Check orders
+
+    if (orders.length === 0) {
+
+        orderList.innerHTML = `
+
+            <p class="empty-cart">
+
+                No orders yet!
+
+            </p>
+
+        `;
+
+        return;
+
+    }
+
+
+    // Display all orders
+
+    orders.forEach(order => {
+
+        let itemsHTML = "";
+
+        order.items.forEach(item => {
+
+            itemsHTML += `
+
+                <p>
+
+                    ${item.name}
+
+                    × ${item.quantity}
+
+                    = Rs. ${(item.price * item.quantity).toLocaleString()}
+
+                </p>
+
+            `;
+
+        });
+
+
+        orderList.innerHTML += `
+
+            <div class="order-card">
+
+                <h3>
+
+                    Order #${order.id}
+
+                </h3>
+
+                <p>
+
+                    Date: ${order.date}
+
+                </p>
+
+                <h4>Ordered Items:</h4>
+
+                ${itemsHTML}
+
+                <p class="order-total">
+
+                    Total: Rs. ${order.total.toLocaleString()}
+
+                </p>
+
+                <p class="order-status">
+
+                    Status: ${order.status}
+
+                </p>
+
+            </div>
+
+        `;
+
+    });
+
+}
+
+
+// =====================================
+// INITIALIZE WEBSITE
+// =====================================
+
+function initializeWebsite() {
+
+    displayBurgers();
+
+    updateCart();
+
+    displayOrders();
+
+}
+
+
+// Run Website
+
+initializeWebsite();
