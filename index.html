@@ -8,55 +8,57 @@
 
 </head>
 <body>
-    <!-- Navigation Bar -->
-
+   <!-- NAVIGATION -->
     <header>
         <nav class="navbar">
 
             <a href="#home" class="logo">
-                BURGER<span>X</span>.
+                BURGER<span>X</span>
             </a>
 
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#menu">Menu</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#orders">My Orders</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+            <div class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#menu">Menu</a>
+                <a href="#about">About</a>
+                <a href="#orders">My Orders</a>
+                <a href="#contact">Contact</a>
+            </div>
 
-            <button class="cart-btn" onclick="toggleCart()">
-                🛒 Cart (<span id="cartCount">0</span>)
-            </button>
+            <div class="nav-actions">
 
-            <button class="menu-toggle" onclick="toggleMenu()">
-                ☰
-            </button>
+                <button class="cart-button" onclick="openCart()">
+                    🛒 Cart
+                    <span id="cartCount">0</span>
+                </button>
+
+                <button class="menu-toggle" onclick="toggleMenu()">
+                    ☰
+                </button>
+
+            </div>
 
         </nav>
     </header>
 
 
-    <!-- Hero Section -->
-
+    <!-- HERO SECTION -->
     <section class="hero" id="home">
 
         <div class="hero-content">
 
-            <p class="small-title">WELCOME TO BURGERX</p>
+            <p class="hero-tag">WELCOME TO BURGERX</p>
 
             <h1>
-                THE BEST<br>
-                <span>BURGER</span><br>
-                IN TOWN!
+                THE BEST <span>BURGER</span><br>
+                IN YOUR TOWN
             </h1>
 
-            <p class="hero-description">
-                Fresh ingredients, delicious taste and
-                unforgettable burgers. Enjoy every bite!
+            <p>
+                Fresh ingredients, juicy burgers and unforgettable taste.
+                Enjoy the best burgers made especially for you.
             </p>
 
-            <a href="#menu" class="primary-btn">
+            <a href="#menu" class="primary-button">
                 ORDER NOW →
             </a>
 
@@ -73,78 +75,77 @@
     </section>
 
 
-    <!-- Features Section -->
-
+    <!-- FEATURES -->
     <section class="features">
 
-        <div class="feature">
-            <span>🍔</span>
-            <h3>Fresh Burgers</h3>
-            <p>Made with fresh ingredients.</p>
+        <div class="feature-card">
+            <div>🍔</div>
+            <h3>Fresh Food</h3>
+            <p>Fresh ingredients every day.</p>
         </div>
 
-        <div class="feature">
-            <span>🚚</span>
+        <div class="feature-card">
+            <div>🚀</div>
             <h3>Fast Delivery</h3>
-            <p>Delivered fresh to your door.</p>
+            <p>Quick and reliable service.</p>
         </div>
 
-        <div class="feature">
-            <span>⭐</span>
+        <div class="feature-card">
+            <div>⭐</div>
             <h3>Best Quality</h3>
-            <p>Great taste, every time.</p>
+            <p>Premium quality and great taste.</p>
         </div>
 
     </section>
 
 
-    <!-- Menu Section -->
-
+    <!-- MENU SECTION -->
     <section class="menu-section" id="menu">
 
         <div class="section-heading">
 
             <p>OUR MENU</p>
-            <h2>POPULAR BURGERS</h2>
+
+            <h2>POPULAR <span>BURGERS</span></h2>
+
+            <p>Choose your favourite burger and enjoy!</p>
 
         </div>
 
-        <div class="burger-container" id="burgerContainer">
-
-            <!-- Products loaded by JavaScript -->
-
+        <div class="menu-grid" id="menuItems">
+            <!-- JavaScript displays burgers here -->
         </div>
 
     </section>
 
 
-    <!-- About Section -->
-
-    <section class="about" id="about">
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
 
         <div class="about-image">
 
             <img
-                src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=800"
+                src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=900"
                 alt="Burger">
 
         </div>
 
         <div class="about-content">
 
-            <p class="small-title">ABOUT BURGERX</p>
+            <p class="section-tag">ABOUT BURGERX</p>
 
-            <h2>WE MAKE BURGERS WITH LOVE ❤️</h2>
+            <h2>
+                WE MAKE THE <span>BEST BURGERS</span>
+            </h2>
 
             <p>
-                At BURGERX, we believe every burger should be
-                an unforgettable experience.
-
-                We use fresh ingredients and delicious recipes
-                to create the perfect burger for you.
+                At BURGERX, we believe that every burger should be
+                a special experience. We use fresh ingredients,
+                delicious sauces and quality products to create
+                amazing burgers.
             </p>
 
-            <a href="#menu" class="primary-btn">
+            <a href="#menu" class="primary-button">
                 EXPLORE MENU
             </a>
 
@@ -153,84 +154,108 @@
     </section>
 
 
-    <!-- Cart Panel -->
+    <!-- CART PANEL -->
+    <div class="cart-overlay" id="cartPanel">
 
-    <div class="cart-panel" id="cartPanel">
+        <div class="cart-container">
 
-        <div class="cart-header">
+            <div class="cart-header">
 
-            <h2>Your Cart 🛒</h2>
+                <h2>MY CART 🛒</h2>
 
-            <button onclick="toggleCart()">✕</button>
+                <button class="close-button" onclick="closeCart()">
+                    ✕
+                </button>
 
-        </div>
+            </div>
 
-        <div id="cartItems">
+            <div id="cartItems" class="cart-items">
+                <!-- Cart items -->
+            </div>
 
-            <p class="empty-cart">Your cart is empty!</p>
+            <div class="cart-footer">
 
-        </div>
+                <h3>
+                    Total:
+                    <span id="cartTotal">Rs. 0</span>
+                </h3>
 
-        <div class="cart-footer">
+                <button class="checkout-button" onclick="checkout()">
+                    PLACE ORDER
+                </button>
 
-            <h3>
-                Total: Rs. <span id="cartTotal">0</span>
-            </h3>
-
-            <button class="checkout-btn" onclick="checkout()">
-                PLACE ORDER
-            </button>
+            </div>
 
         </div>
 
     </div>
 
 
-    <!-- My Orders Section -->
-
+    <!-- MY ORDERS SECTION -->
     <section class="orders-section" id="orders">
 
         <div class="section-heading">
 
             <p>ORDER HISTORY</p>
-            <h2>MY ORDERS</h2>
+
+            <h2>MY <span>ORDERS</span></h2>
+
+            <p>Check your orders and cancel them if needed.</p>
 
         </div>
 
-        <div id="orderList">
+        <div class="orders-list" id="ordersList">
+            <!-- Orders displayed here -->
+        </div>
 
-            <p class="empty-cart">No orders yet!</p>
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+
+        <div class="section-heading">
+
+            <p>GET IN TOUCH</p>
+
+            <h2>CONTACT <span>US</span></h2>
+
+        </div>
+
+        <div class="contact-info">
+
+            <div>
+                <h3>📍 Address</h3>
+                <p>Panadura, Sri Lanka</p>
+            </div>
+
+            <div>
+                <h3>📞 Phone</h3>
+                <p>+94 77 123 4567</p>
+            </div>
+
+            <div>
+                <h3>✉️ Email</h3>
+                <p>burgerx@gmail.com</p>
+            </div>
 
         </div>
 
     </section>
 
 
-    <!-- Contact Section -->
-
-    <section class="contact" id="contact">
-
-        <h2>HUNGRY? LET'S TALK!</h2>
-
-        <p>Contact us and enjoy the best burgers in town.</p>
-
-        <p>📞 +94 77 123 4567</p>
-
-        <p>📍 Sri Lanka</p>
-
-    </section>
-
-
-    <!-- Footer -->
-
+    <!-- FOOTER -->
     <footer>
 
-        <h2>BURGER<span>X</span>.</h2>
+        <a href="#home" class="logo">
+            BURGER<span>X</span>
+        </a>
 
-        <p>© 2026 BURGERX. All Rights Reserved.</p>
+        <p>
+            © 2026 BURGERX. All Rights Reserved.
+        </p>
 
     </footer>
-
 
  <script src="js/app.js"></script>   
 </body>

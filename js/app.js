@@ -1,17 +1,16 @@
 
-// =====================================
-// BURGERX - BURGER SHOP
-// =====================================
+// ===============================
+// BURGERX - APP.JS
+// ===============================
 
 
-// Burger Products
+// BURGER PRODUCTS
 
 const burgers = [
 
     {
         id: 1,
         name: "Classic Burger",
-        description: "Juicy beef patty with fresh vegetables.",
         price: 1200,
         image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600"
     },
@@ -19,61 +18,49 @@ const burgers = [
     {
         id: 2,
         name: "Cheese Burger",
-        description: "Delicious burger with melted cheese.",
         price: 1500,
-        image: "https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=600"
+        image: "https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=600"
     },
 
     {
         id: 3,
         name: "Chicken Burger",
-        description: "Crispy chicken with special sauce.",
-        price: 1300,
+        price: 1350,
         image: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=600"
     },
 
     {
         id: 4,
         name: "Double Burger",
-        description: "Double beef, double taste!",
-        price: 2000,
-        image: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=600"
+        price: 1800,
+        image: "https://static.vecteezy.com/system/resources/previews/053/194/448/non_2x/a-double-cheeseburger-with-lettuce-and-tomatoes-free-photo.jpg"
     },
 
     {
         id: 5,
-        name: "Spicy Burger",
-        description: "Hot and spicy burger with fresh sauce.",
-        price: 1600,
-        image: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=600"
+        name: "BBQ Burger",
+        price: 1650,
+        image: "https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=600"
     },
 
     {
         id: 6,
-        name: "Special Burger",
-        description: "Our special recipe made with love.",
-        price: 2500,
-        image: "https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=600"
+        name: "Spicy Burger",
+        price: 1550,
+        image: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=600"
     }
 
 ];
 
 
-// =====================================
 // LOCAL STORAGE
-// =====================================
-
-// Get saved cart
 
 let cart = JSON.parse(localStorage.getItem("burgerCart")) || [];
-
-
-// Get saved orders
 
 let orders = JSON.parse(localStorage.getItem("burgerOrders")) || [];
 
 
-// Save cart
+// SAVE CART
 
 function saveCart() {
 
@@ -85,7 +72,7 @@ function saveCart() {
 }
 
 
-// Save orders
+// SAVE ORDERS
 
 function saveOrders() {
 
@@ -97,40 +84,35 @@ function saveOrders() {
 }
 
 
-// =====================================
 // DISPLAY BURGERS
-// =====================================
 
 function displayBurgers() {
 
-    const burgerContainer =
-        document.getElementById("burgerContainer");
+    const menuContainer = document.getElementById("menuItems");
 
-    burgerContainer.innerHTML = "";
+    if (!menuContainer) return;
+
+    menuContainer.innerHTML = "";
 
     burgers.forEach(burger => {
 
-        burgerContainer.innerHTML += `
+        menuContainer.innerHTML += `
 
-            <div class="burger-card">
+            <div class="menu-card">
 
                 <img src="${burger.image}" alt="${burger.name}">
 
-                <h3>${burger.name}</h3>
+                <div class="menu-info">
 
-                <p>${burger.description}</p>
+                    <h3>${burger.name}</h3>
 
-                <div class="price">
-                    Rs. ${burger.price.toLocaleString()}
+                    <p>Rs. ${burger.price.toLocaleString()}</p>
+
+                    <button onclick="addToCart(${burger.id})">
+                        Add to Cart
+                    </button>
+
                 </div>
-
-                <button
-                    class="add-btn"
-                    onclick="addToCart(${burger.id})">
-
-                    ADD TO CART +
-
-                </button>
 
             </div>
 
@@ -141,13 +123,13 @@ function displayBurgers() {
 }
 
 
-// =====================================
 // ADD TO CART
-// =====================================
 
 function addToCart(id) {
 
     const burger = burgers.find(item => item.id === id);
+
+    if (!burger) return;
 
     const existingItem = cart.find(item => item.id === id);
 
@@ -159,8 +141,10 @@ function addToCart(id) {
 
         cart.push({
 
-            ...burger,
-
+            id: burger.id,
+            name: burger.name,
+            price: burger.price,
+            image: burger.image,
             quantity: 1
 
         });
@@ -171,41 +155,27 @@ function addToCart(id) {
 
     updateCart();
 
-    alert(burger.name + " added to cart!");
-
 }
 
 
-// =====================================
 // UPDATE CART
-// =====================================
 
 function updateCart() {
 
-    const cartItems =
-        document.getElementById("cartItems");
+    const cartItems = document.getElementById("cartItems");
 
-    const cartCount =
-        document.getElementById("cartCount");
+    const cartCount = document.getElementById("cartCount");
 
-    const cartTotal =
-        document.getElementById("cartTotal");
+    const cartTotal = document.getElementById("cartTotal");
+
+    if (!cartItems || !cartCount || !cartTotal) return;
+
+    cartItems.innerHTML = "";
 
     let total = 0;
 
     let count = 0;
 
-    cartItems.innerHTML = "";
-
-    if (cart.length === 0) {
-
-        cartItems.innerHTML = `
-            <p class="empty-cart">
-                Your cart is empty!
-            </p>
-        `;
-
-    }
 
     cart.forEach(item => {
 
@@ -217,25 +187,21 @@ function updateCart() {
 
             <div class="cart-item">
 
-                <div>
+                <img src="${item.image}" alt="${item.name}">
+
+                <div class="cart-item-info">
 
                     <h4>${item.name}</h4>
 
-                    <p>
-                        Rs. ${item.price.toLocaleString()}
-                    </p>
+                    <p>Rs. ${item.price.toLocaleString()}</p>
 
-                    <p>
-                        Quantity: ${item.quantity}
-                    </p>
+                    <p>Quantity: ${item.quantity}</p>
+
+                    <button onclick="removeFromCart(${item.id})">
+                        Remove
+                    </button>
 
                 </div>
-
-                <button onclick="removeItem(${item.id})">
-
-                    Remove
-
-                </button>
 
             </div>
 
@@ -243,20 +209,38 @@ function updateCart() {
 
     });
 
+
+    if (cart.length === 0) {
+
+        cartItems.innerHTML = "<p>Your cart is empty!</p>";
+
+    }
+
+
     cartCount.innerText = count;
 
-    cartTotal.innerText = total.toLocaleString();
+    cartTotal.innerText = "Rs. " + total.toLocaleString();
 
 }
 
 
-// =====================================
-// REMOVE CART ITEM
-// =====================================
+// REMOVE FROM CART
 
-function removeItem(id) {
+function removeFromCart(id) {
 
-    cart = cart.filter(item => item.id !== id);
+    const existingItem = cart.find(item => item.id === id);
+
+    if (!existingItem) return;
+
+    if (existingItem.quantity > 1) {
+
+        existingItem.quantity--;
+
+    } else {
+
+        cart = cart.filter(item => item.id !== id);
+
+    }
 
     saveCart();
 
@@ -265,33 +249,37 @@ function removeItem(id) {
 }
 
 
-// =====================================
-// TOGGLE CART
-// =====================================
+// OPEN CART
 
-function toggleCart() {
+function openCart() {
 
-    document.getElementById("cartPanel")
-        .classList.toggle("active");
+    const cartPanel = document.getElementById("cartPanel");
 
-}
+    if (cartPanel) {
 
+        cartPanel.classList.add("active");
 
-// =====================================
-// MOBILE NAVIGATION
-// =====================================
-
-function toggleMenu() {
-
-    document.getElementById("navLinks")
-        .classList.toggle("active");
+    }
 
 }
 
 
-// =====================================
+// CLOSE CART
+
+function closeCart() {
+
+    const cartPanel = document.getElementById("cartPanel");
+
+    if (cartPanel) {
+
+        cartPanel.classList.remove("active");
+
+    }
+
+}
+
+
 // CHECKOUT / PLACE ORDER
-// =====================================
 
 function checkout() {
 
@@ -304,8 +292,6 @@ function checkout() {
     }
 
 
-    // Calculate total
-
     const total = cart.reduce((sum, item) => {
 
         return sum + (item.price * item.quantity);
@@ -313,31 +299,22 @@ function checkout() {
     }, 0);
 
 
-    // Confirm Order
-
     const confirmOrder = confirm(
 
-        "Confirm your order?\n\n" +
-
+        "Are you sure you want to place this order?\n\n" +
         "Total: Rs. " + total.toLocaleString()
 
     );
 
 
-    if (!confirmOrder) {
-
-        return;
-
-    }
+    if (!confirmOrder) return;
 
 
-    // Create new order
-
-    const order = {
+    const newOrder = {
 
         id: Date.now(),
 
-        items: cart.map(item => ({ ...item })),
+        items: JSON.parse(JSON.stringify(cart)),
 
         total: total,
 
@@ -348,14 +325,12 @@ function checkout() {
     };
 
 
-    // Save order
-
-    orders.unshift(order);
+    orders.unshift(newOrder);
 
     saveOrders();
 
 
-    // Clear cart
+    // CLEAR CART
 
     cart = [];
 
@@ -364,54 +339,51 @@ function checkout() {
     updateCart();
 
 
-    // Close cart panel
-
-    document.getElementById("cartPanel")
-        .classList.remove("active");
-
-
-    // Display updated orders
+    // DISPLAY ORDERS
 
     displayOrders();
 
+    closeCart();
 
-    // Scroll to My Orders
 
-    document.getElementById("orders")
-        .scrollIntoView({
+    alert("Your order has been placed successfully!");
+
+
+    // SCROLL TO MY ORDERS
+
+    const ordersSection = document.getElementById("orders");
+
+    if (ordersSection) {
+
+        ordersSection.scrollIntoView({
 
             behavior: "smooth"
 
         });
 
-
-    alert("Your order has been placed successfully! 🍔");
+    }
 
 }
 
 
-// =====================================
 // DISPLAY MY ORDERS
-// =====================================
 
 function displayOrders() {
 
-    const orderList =
-        document.getElementById("orderList");
+    const ordersContainer = document.getElementById("ordersList");
 
-    orderList.innerHTML = "";
+    if (!ordersContainer) return;
 
 
-    // Check orders
+    ordersContainer.innerHTML = "";
+
 
     if (orders.length === 0) {
 
-        orderList.innerHTML = `
+        ordersContainer.innerHTML = `
 
-            <p class="empty-cart">
-
-                No orders yet!
-
+            <p class="empty-orders">
+                You haven't placed any orders yet.
             </p>
 
         `;
@@ -421,11 +393,10 @@ function displayOrders() {
     }
 
 
-    // Display all orders
-
     orders.forEach(order => {
 
         let itemsHTML = "";
+
 
         order.items.forEach(item => {
 
@@ -434,10 +405,9 @@ function displayOrders() {
                 <p>
 
                     ${item.name}
+                    x ${item.quantity}
 
-                    × ${item.quantity}
-
-                    = Rs. ${(item.price * item.quantity).toLocaleString()}
+                    - Rs. ${(item.price * item.quantity).toLocaleString()}
 
                 </p>
 
@@ -446,37 +416,67 @@ function displayOrders() {
         });
 
 
-        orderList.innerHTML += `
+        const isCancelled = order.status === "Cancelled";
+
+
+        ordersContainer.innerHTML += `
 
             <div class="order-card">
 
-                <h3>
+                <div class="order-header">
 
-                    Order #${order.id}
+                    <h3>Order #${order.id}</h3>
 
-                </h3>
+                    <span class="order-status ${isCancelled ? "cancelled" : "active"}">
 
-                <p>
+                        ${order.status}
+
+                    </span>
+
+                </div>
+
+
+                <div class="order-details">
+
+                    ${itemsHTML}
+
+                </div>
+
+
+                <h4>
+
+                    Total: Rs. ${order.total.toLocaleString()}
+
+                </h4>
+
+
+                <p class="order-date">
 
                     Date: ${order.date}
 
                 </p>
 
-                <h4>Ordered Items:</h4>
 
-                ${itemsHTML}
+                ${
+                    !isCancelled
 
-                <p class="order-total">
+                    ?
 
-                    Total: Rs. ${order.total.toLocaleString()}
+                    `<button
+                        class="cancel-order-btn"
+                        onclick="cancelOrder(${order.id})">
 
-                </p>
+                        Cancel Order
 
-                <p class="order-status">
+                    </button>`
 
-                    Status: ${order.status}
+                    :
 
-                </p>
+                    `<p class="cancelled-message">
+                        This order has been cancelled.
+                    </p>`
+
+                }
 
             </div>
 
@@ -487,9 +487,69 @@ function displayOrders() {
 }
 
 
-// =====================================
+// CANCEL ORDER
+
+function cancelOrder(id) {
+
+    const order = orders.find(item => item.id === id);
+
+    if (!order) {
+
+        alert("Order not found!");
+
+        return;
+
+    }
+
+
+    if (order.status === "Cancelled") {
+
+        alert("This order is already cancelled!");
+
+        return;
+
+    }
+
+
+    const confirmCancel = confirm(
+
+        "Are you sure you want to cancel this order?"
+
+    );
+
+
+    if (!confirmCancel) return;
+
+
+    order.status = "Cancelled";
+
+
+    saveOrders();
+
+    displayOrders();
+
+
+    alert("Your order has been cancelled successfully!");
+
+}
+
+
+// MOBILE NAVIGATION
+
+function toggleMenu() {
+
+    const navLinks = document.getElementById("navLinks");
+
+    if (navLinks) {
+
+        navLinks.classList.toggle("active");
+
+    }
+
+}
+
+
 // INITIALIZE WEBSITE
-// =====================================
 
 function initializeWebsite() {
 
@@ -502,6 +562,9 @@ function initializeWebsite() {
 }
 
 
-// Run Website
+// PAGE LOAD
 
-initializeWebsite();
+document.addEventListener(
+    "DOMContentLoaded",
+    initializeWebsite
+);
